@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fridge Hero</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --cardBorder: rgba(15, 23, 42, 0.12);
+        --text: rgba(15, 23, 42, 0.92);
+        --muted: rgba(15, 23, 42, 0.65);
+        --field: rgba(15, 23, 42, 0.04);
+        --fieldBorder: rgba(15, 23, 42, 0.14);
+        --shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+        --accentA: #8b5cf6;
+        --accentB: #22c55e;
+        --accentC: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 28px 16px;
+        background:
+          radial-gradient(1000px 700px at 15% 10%, rgba(139, 92, 246, 0.14), transparent 60%),
+          radial-gradient(900px 650px at 90% 30%, rgba(56, 189, 248, 0.14), transparent 60%),
+          radial-gradient(800px 650px at 25% 95%, rgba(34, 197, 94, 0.12), transparent 60%),
+          linear-gradient(180deg, #ffffff, var(--bg));
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+      }
+
+      .container {
+        width: min(720px, 100%);
+      }
+
+      header {
+        margin-bottom: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background:
+          radial-gradient(18px 18px at 35% 35%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+          linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(56, 189, 248, 0.85), rgba(34, 197, 94, 0.8));
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .card {
+        margin-top: 16px;
+        padding: 22px;
+        border-radius: 18px;
+        background: var(--card);
+        border: 1px solid var(--cardBorder);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .row {
+        display: grid;
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .row {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 12px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--fieldBorder);
+        background: var(--field);
+        color: var(--text);
+        outline: none;
+        transition: border-color 140ms ease, transform 140ms ease, background-color 140ms ease;
+      }
+
+      input[type="text"]::placeholder {
+        color: rgba(15, 23, 42, 0.45);
+      }
+
+      input[type="text"]:focus {
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(15, 23, 42, 0.06);
+        transform: translateY(-1px);
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding-top: 6px;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+        color: rgba(255, 255, 255, 0.96);
+        background: linear-gradient(135deg, var(--accentA), var(--accentC), var(--accentB));
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+        transition: transform 140ms ease, filter 140ms ease;
+      }
+
+      button:hover {
+        filter: brightness(1.05);
+        transform: translateY(-1px);
+      }
+
+      button:active {
+        transform: translateY(0px);
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .result {
+        margin-top: 14px;
+        padding: 16px;
+        border-radius: 16px;
+        border: 1px solid var(--cardBorder);
+        background: rgba(15, 23, 42, 0.03);
+        min-height: 56px;
+        white-space: pre-wrap;
+        line-height: 1.45;
+      }
+
+      .result strong {
+        color: rgba(15, 23, 42, 0.92);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Fridge Hero</h1>
+            <p class="subtitle">Type what you have. Hit Cook Magic. Let the hero do the thinking.</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="card">
+        <form>
+          <div class="row">
+            <label>
+              Ingredient 1
+              <input
+                id="ingredient1"
+                type="text"
+                name="ingredient1"
+                placeholder="e.g., eggs"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Ingredient 2
+              <input
+                id="ingredient2"
+                type="text"
+                name="ingredient2"
+                placeholder="e.g., spinach"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Ingredient 3
+              <input
+                id="ingredient3"
+                type="text"
+                name="ingredient3"
+                placeholder="e.g., cheese"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="cookMagicBtn" type="button">Cook Magic</button>
+            <div class="hint">Tip: You can leave an input blank if you only have 1–2 items.</div>
+          </div>
+
+          <div id="result" class="result" role="status" aria-live="polite">
+            <strong>Result:</strong> Add ingredients and click “Cook Magic”.
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script>
+      const GEMINI_API_KEY = "AIzaSyDOTboamWCLRPqgsMjP5xbObjOAVkiTWoM";
+      const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+        GEMINI_API_KEY
+      )}`;
+
+      const ingredientEls = [
+        document.getElementById("ingredient1"),
+        document.getElementById("ingredient2"),
+        document.getElementById("ingredient3"),
+      ];
+      const cookMagicBtn = document.getElementById("cookMagicBtn");
+      const resultEl = document.getElementById("result");
+
+      function getIngredients() {
+        return ingredientEls
+          .map((el) => (el?.value ?? "").trim())
+          .filter(Boolean);
+      }
+
+      function buildPrompt(ingredients) {
+        const list = ingredients.map((x) => `- ${x}`).join("\n");
+        return (
+          "You are Fridge Hero, a helpful cooking assistant.\n" +
+          "Create ONE simple recipe suggestion using ONLY the ingredients below plus basic pantry staples (salt, pepper, oil, water).\n" +
+          "If the ingredients don't work together, suggest a different dish idea that uses as many as possible.\n\n" +
+          "Ingredients:\n" +
+          list +
+          "\n\n" +
+          "Return format:\n" +
+          "Title: <name>\n" +
+          "Ingredients: <short list>\n" +
+          "Steps:\n" +
+          "1) ...\n" +
+          "2) ...\n" +
+          "Time: <estimate>\n"
+        );
+      }
+
+      async function cookMagic() {
+        const ingredients = getIngredients();
+        if (ingredients.length === 0) {
+          resultEl.textContent = "Please enter at least one ingredient.";
+          ingredientEls[0]?.focus?.();
+          return;
+        }
+
+        const prompt = buildPrompt(ingredients);
+
+        const originalBtnText = cookMagicBtn.textContent || "Cook Magic";
+        cookMagicBtn.disabled = true;
+        cookMagicBtn.textContent = "Loading";
+        resultEl.textContent = "Thinking...";
+
+        try {
+          const response = await fetch(GEMINI_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [{ text: prompt }],
+                },
+              ],
+            }),
+          });
+
+          if (!response.ok) {
+            let errText = "";
+            let errJson = null;
+            try {
+              errJson = await response.json();
+              errText = JSON.stringify(errJson, null, 2);
+            } catch {
+              errText = await response.text().catch(() => "");
+            }
+
+            const retryDelay =
+              errJson?.error?.details?.find?.((d) => d?.["@type"]?.includes("RetryInfo"))?.retryDelay || "";
+
+            const e = new Error(`Gemini request failed (${response.status}). ${errText}`.trim());
+            e.status = response.status;
+            e.retryDelay = retryDelay;
+            throw e;
+          }
+
+          const data = await response.json();
+          const result = data.candidates[0].content.parts[0].text;
+
+          resultEl.textContent = result || "No text returned.";
+        } catch (err) {
+          const status = err?.status;
+          const retryDelayRaw = err?.retryDelay;
+
+          const retrySeconds = (() => {
+            if (typeof retryDelayRaw !== "string") return null;
+            const m = retryDelayRaw.trim().match(/^(\d+)\s*s$/i);
+            return m ? Number(m[1]) : null;
+          })();
+
+          if (status === 429) {
+            if (typeof retrySeconds === "number" && Number.isFinite(retrySeconds) && retrySeconds > 0) {
+              let remaining = retrySeconds;
+              resultEl.textContent = `Rate limit / quota reached. Try again in ${remaining}s.`;
+              cookMagicBtn.disabled = true;
+              cookMagicBtn.textContent = `Wait ${remaining}s`;
+
+              const timer = setInterval(() => {
+                remaining -= 1;
+                if (remaining <= 0) {
+                  clearInterval(timer);
+                  cookMagicBtn.disabled = false;
+                  cookMagicBtn.textContent = originalBtnText;
+                  resultEl.textContent = "Ready — click “Cook Magic” to try again.";
+                  return;
+                }
+                cookMagicBtn.textContent = `Wait ${remaining}s`;
+                resultEl.textContent = `Rate limit / quota reached. Try again in ${remaining}s.`;
+              }, 1000);
+
+              return;
+            }
+
+            resultEl.textContent =
+              "Rate limit / quota reached (429). Your API key/project currently has no available quota. " +
+              "Check your plan/billing/quota in Google AI Studio, then try again.";
+            return;
+          }
+
+          resultEl.textContent =
+            err instanceof Error
+              ? `Error: ${err.message}`
+              : "Error: Something went wrong calling Gemini.";
+        } finally {
+          // If a 429 retry countdown is running, it manages the button state.
+          if (cookMagicBtn.textContent === "Loading") {
+            cookMagicBtn.disabled = false;
+            cookMagicBtn.textContent = originalBtnText;
+          }
+        }
+      }
+
+      cookMagicBtn.addEventListener("click", cookMagic);
+    </script>
+  </body>
+</html>
